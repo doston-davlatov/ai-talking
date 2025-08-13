@@ -1,0 +1,116 @@
+{
+    "app-title": "AI Gapiruvchi Personaj",
+    "app-subtitle": "Premium Animatsiya Generatori",
+    "hero-title": "Rasmingizni Gapiradigan Qiling",
+    "hero-description": "AI texnologiyasi yordamida har qanday rasmni video ovoziga mos ravishda gapiradigan animatsiyaga aylantiring. Professional sifat va tabiiy mimika kafolati.",
+    "image-upload-title": "Rasm Yuklash",
+    "image-upload-desc": "JPG, PNG, WEBP format • Maksimal 25MB • HD sifat",
+    "select-image-btn": "Rasm Tanlang",
+    "video-upload-title": "Video Yuklash",
+    "video-upload-desc": "MP4, MOV, AVI format • Maksimal 100MB • Aniq ovoz",
+    "select-video-btn": "Video Tanlang",
+    "options-title": "Professional Parametrlar",
+    "emotion-label": "Emotsiya",
+    "quality-label": "Sifat",
+    "fps-label": "FPS",
+    "style-label": "Uslub",
+    "generate-text": "Premium Animatsiya Yaratish",
+    "processing-title": "AI Qayta Ishlamoqda",
+    "processing-desc": "Professional sifatda animatsiya yaratilmoqda",
+    "result-title": "🎉 Premium Animatsiya Tayyor!",
+    "download-text": "HD Video Yuklab Olish",
+    
+    "error-no-files": "Iltimos, rasm va video yuklang",
+    "error-file-size": "Fayl hajmi juda katta",
+    "error-invalid-format": "Noto'g'ri fayl formati",
+    "success-upload": "Muvaffaqiyatli yuklandi",
+    "success-generation": "Animatsiya muvaffaqiyatli yaratildi!",
+    
+    "processing-audio": "Audio tahlil qilinmoqda...",
+    "processing-face": "Yuz aniqlanmoqda...",
+    "processing-sync": "Lip-sync yaratilmoqda...",
+    "processing-render": "Video render qilinmoqda...",
+    "processing-finalize": "Yakunlanmoqda...",
+    
+    "drag-drop-image": "Rasmni bu yerga sudrab tashlang",
+    "drag-drop-video": "Videoni bu yerga sudrab tashlang",
+    "file-too-large": "Fayl hajmi chegaradan oshib ketdi",
+    "unsupported-format": "Qo'llab-quvvatlanmaydigan format",
+    "upload-error": "Yuklashda xatolik yuz berdi",
+    "generation-error": "Animatsiya yaratishda xatolik",
+    "network-error": "Tarmoq xatoligi",
+    "server-error": "Server xatoligi",
+    
+    "emotions": {
+      "neutral": "😐 Neytral",
+      "happy": "😊 Baxtli",
+      "sad": "😢 G'amgin",
+      "angry": "😠 G'azabli",
+      "surprised": "😲 Hayratli",
+      "confident": "😎 Ishonchli"
+    },
+    
+    "quality": {
+      "720p": "720p HD",
+      "1080p": "1080p Full HD",
+      "4k": "4K Ultra HD"
+    },
+    
+    "fps": {
+      "24": "24 FPS (Kino)",
+      "30": "30 FPS (Standart)",
+      "60": "60 FPS (Yuqori)"
+    },
+    
+    "style": {
+      "realistic": "Realistik",
+      "enhanced": "Yaxshilangan",
+      "artistic": "Badiiy"
+    },
+    
+    "status": {
+      "uploading": "Yuklanmoqda...",
+      "processing": "Qayta ishlanmoqda...",
+      "completed": "Tayyor",
+      "failed": "Xatolik yuz berdi"
+    },
+    
+    "messages": {
+      "welcome": "Premium AI Gapiruvchi Personaj Generatoriga xush kelibsiz!",
+      "upload-success": "Fayllar muvaffaqiyatli yuklandi",
+      "generation-started": "Premium animatsiya yaratish boshlandi",
+      "generation-complete": "Premium animatsiya tayyor!",
+      "download-ready": "HD video yuklab olishga tayyor",
+      "processing-steps": {
+        "validation": "Fayllar tekshirilmoqda",
+        "model-loading": "AI model yuklanmoqda",
+        "audio-extraction": "Audio ajratilmoqda",
+        "face-analysis": "Yuz tahlil qilinmoqda",
+        "lip-sync": "Lip-sync yaratilmoqda",
+        "rendering": "Video yaratilmoqda"
+      }
+    },
+    
+    "features": {
+      "premium-quality": "Premium Sifat",
+      "ai-powered": "AI Texnologiyasi",
+      "fast-processing": "Tez Ishlov Berish",
+      "secure-upload": "Xavfsiz Yuklash",
+      "multi-format": "Ko'p Format",
+      "hd-output": "HD Chiqish"
+    },
+    
+    "tooltips": {
+      "emotion-help": "Animatsiyadagi asosiy emotsiyani tanlang",
+      "quality-help": "Chiqish video sifatini belgilang",
+      "fps-help": "Soniyasiga kadrlar sonini tanlang",
+      "style-help": "Animatsiya uslubini belgilang"
+    },
+    
+    "advanced-settings": {
+      "lip-sync-accuracy": "Lip Sync Aniqlik",
+      "face-stabilization": "Yuz Stabilizatsiya",
+      "audio-sensitivity": "Audio Sezgirlik",
+      "advanced-options": "Qo'shimcha sozlamalar"
+    }
+  }

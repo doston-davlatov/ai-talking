@@ -1,0 +1,116 @@
+{
+    "app-title": "AI Talking Character",
+    "app-subtitle": "Premium Animation Generator",
+    "hero-title": "Make Your Photo Talk",
+    "hero-description": "Transform any photo into a talking animation synchronized with video audio using AI technology. Professional quality and natural facial expressions guaranteed.",
+    "image-upload-title": "Upload Image",
+    "image-upload-desc": "JPG, PNG, WEBP format • Max 25MB • HD quality",
+    "select-image-btn": "Select Image",
+    "video-upload-title": "Upload Video",
+    "video-upload-desc": "MP4, MOV, AVI format • Max 100MB • Clear audio",
+    "select-video-btn": "Select Video",
+    "options-title": "Professional Parameters",
+    "emotion-label": "Emotion",
+    "quality-label": "Quality",
+    "fps-label": "FPS",
+    "style-label": "Style",
+    "generate-text": "Create Premium Animation",
+    "processing-title": "AI Processing",
+    "processing-desc": "Creating professional quality animation",
+    "result-title": "🎉 Premium Animation Ready!",
+    "download-text": "Download HD Video",
+    
+    "error-no-files": "Please upload both image and video",
+    "error-file-size": "File size is too large",
+    "error-invalid-format": "Invalid file format",
+    "success-upload": "Successfully uploaded",
+    "success-generation": "Animation created successfully!",
+    
+    "processing-audio": "Analyzing audio...",
+    "processing-face": "Detecting face...",
+    "processing-sync": "Creating lip-sync...",
+    "processing-render": "Rendering video...",
+    "processing-finalize": "Finalizing...",
+    
+    "drag-drop-image": "Drag and drop image here",
+    "drag-drop-video": "Drag and drop video here",
+    "file-too-large": "File size exceeds limit",
+    "unsupported-format": "Unsupported format",
+    "upload-error": "Upload error occurred",
+    "generation-error": "Animation generation error",
+    "network-error": "Network error",
+    "server-error": "Server error",
+    
+    "emotions": {
+      "neutral": "😐 Neutral",
+      "happy": "😊 Happy",
+      "sad": "😢 Sad",
+      "angry": "😠 Angry",
+      "surprised": "😲 Surprised",
+      "confident": "😎 Confident"
+    },
+    
+    "quality": {
+      "720p": "720p HD",
+      "1080p": "1080p Full HD",
+      "4k": "4K Ultra HD"
+    },
+    
+    "fps": {
+      "24": "24 FPS (Cinema)",
+      "30": "30 FPS (Standard)",
+      "60": "60 FPS (High)"
+    },
+    
+    "style": {
+      "realistic": "Realistic",
+      "enhanced": "Enhanced",
+      "artistic": "Artistic"
+    },
+    
+    "status": {
+      "uploading": "Uploading...",
+      "processing": "Processing...",
+      "completed": "Completed",
+      "failed": "An error occurred"
+    },
+    
+    "messages": {
+      "welcome": "Welcome to Premium AI Talking Character Generator!",
+      "upload-success": "Files uploaded successfully",
+      "generation-started": "Premium animation generation started",
+      "generation-complete": "Premium animation ready!",
+      "download-ready": "HD video ready for download",
+      "processing-steps": {
+        "validation": "Validating files",
+        "model-loading": "Loading AI model",
+        "audio-extraction": "Extracting audio",
+        "face-analysis": "Analyzing face",
+        "lip-sync": "Creating lip-sync",
+        "rendering": "Rendering video"
+      }
+    },
+    
+    "features": {
+      "premium-quality": "Premium Quality",
+      "ai-powered": "AI Technology",
+      "fast-processing": "Fast Processing",
+      "secure-upload": "Secure Upload",
+      "multi-format": "Multi Format",
+      "hd-output": "HD Output"
+    },
+    
+    "tooltips": {
+      "emotion-help": "Select the primary emotion for the animation",
+      "quality-help": "Set the output video quality",
+      "fps-help": "Choose frames per second",
+      "style-help": "Define the animation style"
+    },
+    
+    "advanced-settings": {
+      "lip-sync-accuracy": "Lip Sync Accuracy",
+      "face-stabilization": "Face Stabilization",
+      "audio-sensitivity": "Audio Sensitivity",
+      "advanced-options": "Advanced options"
+    }
+  }

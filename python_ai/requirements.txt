@@ -1,0 +1,123 @@
+# Premium AI Talking Head Generator - Python Dependencies
+# Enhanced requirements for production deployment
+
+# Core web framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+gunicorn==21.2.0
+Werkzeug==2.3.7
+
+# Async support
+asyncio-mqtt==0.13.0
+aiofiles==23.2.1
+
+# For production deployment, these AI/ML libraries would be required:
+# Note: In WebContainer, only standard library Python is available
+
+# Deep Learning Frameworks
+# torch==2.1.0
+# torchvision==0.16.0
+# torchaudio==2.1.0
+# tensorflow==2.13.0
+
+# Computer Vision
+# opencv-python==4.8.1.78
+# opencv-contrib-python==4.8.1.78
+# face-recognition==1.3.0
+# mediapipe==0.10.7
+# dlib==19.24.2
+
+# Image Processing
+# Pillow==10.0.1
+# imageio==2.31.5
+# scikit-image==0.21.0
+# albumentations==1.3.1
+
+# Audio Processing
+# librosa==0.10.1
+# soundfile==0.12.1
+# pydub==0.25.1
+# pyaudio==0.2.11
+# wave==0.0.2
+
+# Video Processing
+# moviepy==1.0.3
+# ffmpeg-python==0.2.0
+
+# Numerical Computing
+# numpy==1.24.4
+# scipy==1.11.4
+# pandas==2.1.3
+
+# Machine Learning
+# scikit-learn==1.3.2
+# xgboost==2.0.1
+
+# Visualization
+# matplotlib==3.8.2
+# seaborn==0.13.0
+# plotly==5.17.0
+
+# Utilities
+# tqdm==4.66.1
+# requests==2.31.0
+# python-dotenv==1.0.0
+# pyyaml==6.0.1
+# click==8.1.7
+
+# Database
+# SQLAlchemy==2.0.23
+# pymysql==1.1.0
+# redis==5.0.1
+
+# Monitoring and Logging
+# psutil==5.9.6
+# prometheus-client==0.19.0
+
+# Security
+# cryptography==41.0.7
+# bcrypt==4.1.2
+
+# Development and Testing
+# pytest==7.4.3
+# pytest-asyncio==0.21.1
+# black==23.11.0
+# flake8==6.1.0
+# mypy==1.7.1
+
+# Performance
+# uvloop==0.19.0
+# cython==3.0.6
+
+# Cloud and Deployment
+# boto3==1.34.0
+# google-cloud-storage==2.10.0
+# azure-storage-blob==12.19.0
+
+# API Documentation
+# flask-restx==1.3.0
+# flasgger==0.9.7.1
+
+# Configuration Management
+# pydantic==2.5.0
+# hydra-core==1.3.2
+
+# Caching
+# diskcache==5.6.3
+# joblib==1.3.2
+
+# For WebContainer compatibility (standard library only):
+# These are the only imports that will work in the current environment
+import asyncio
+import json
+import logging
+import os
+import sys
+import time
+import tempfile
+import shutil
+import hashlib
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple, Any
+import traceback

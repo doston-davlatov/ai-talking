@@ -1,0 +1,116 @@
+{
+    "app-title": "AI Говорящий Персонаж",
+    "app-subtitle": "Премиум Генератор Анимации",
+    "hero-title": "Заставьте Ваше Фото Говорить",
+    "hero-description": "Превратите любую фотографию в говорящую анимацию, синхронизированную с голосом из видео с помощью AI. Профессиональное качество и естественная мимика гарантированы.",
+    "image-upload-title": "Загрузка Изображения",
+    "image-upload-desc": "JPG, PNG, WEBP формат • Максимум 25MB • HD качество",
+    "select-image-btn": "Выберите Изображение",
+    "video-upload-title": "Загрузка Видео",
+    "video-upload-desc": "MP4, MOV, AVI формат • Максимум 100MB • Четкий звук",
+    "select-video-btn": "Выберите Видео",
+    "options-title": "Профессиональные Параметры",
+    "emotion-label": "Эмоция",
+    "quality-label": "Качество",
+    "fps-label": "FPS",
+    "style-label": "Стиль",
+    "generate-text": "Создать Премиум Анимацию",
+    "processing-title": "AI Обрабатывает",
+    "processing-desc": "Создается анимация профессионального качества",
+    "result-title": "🎉 Премиум Анимация Готова!",
+    "download-text": "Скачать HD Видео",
+    
+    "error-no-files": "Пожалуйста, загрузите изображение и видео",
+    "error-file-size": "Размер файла слишком большой",
+    "error-invalid-format": "Неверный формат файла",
+    "success-upload": "Успешно загружено",
+    "success-generation": "Анимация успешно создана!",
+    
+    "processing-audio": "Анализ аудио...",
+    "processing-face": "Обнаружение лица...",
+    "processing-sync": "Создание lip-sync...",
+    "processing-render": "Рендеринг видео...",
+    "processing-finalize": "Завершение...",
+    
+    "drag-drop-image": "Перетащите изображение сюда",
+    "drag-drop-video": "Перетащите видео сюда",
+    "file-too-large": "Размер файла превышает лимит",
+    "unsupported-format": "Неподдерживаемый формат",
+    "upload-error": "Ошибка загрузки",
+    "generation-error": "Ошибка создания анимации",
+    "network-error": "Ошибка сети",
+    "server-error": "Ошибка сервера",
+    
+    "emotions": {
+      "neutral": "😐 Нейтральная",
+      "happy": "😊 Радостная",
+      "sad": "😢 Грустная",
+      "angry": "😠 Сердитая",
+      "surprised": "😲 Удивленная",
+      "confident": "😎 Уверенная"
+    },
+    
+    "quality": {
+      "720p": "720p HD",
+      "1080p": "1080p Full HD",
+      "4k": "4K Ultra HD"
+    },
+    
+    "fps": {
+      "24": "24 FPS (Кино)",
+      "30": "30 FPS (Стандарт)",
+      "60": "60 FPS (Высокий)"
+    },
+    
+    "style": {
+      "realistic": "Реалистичный",
+      "enhanced": "Улучшенный",
+      "artistic": "Художественный"
+    },
+    
+    "status": {
+      "uploading": "Загрузка...",
+      "processing": "Обработка...",
+      "completed": "Готово",
+      "failed": "Произошла ошибка"
+    },
+    
+    "messages": {
+      "welcome": "Добро пожаловать в Премиум AI генератор говорящих персонажей!",
+      "upload-success": "Файлы успешно загружены",
+      "generation-started": "Создание премиум анимации начато",
+      "generation-complete": "Премиум анимация готова!",
+      "download-ready": "HD видео готово для скачивания",
+      "processing-steps": {
+        "validation": "Проверка файлов",
+        "model-loading": "Загрузка AI модели",
+        "audio-extraction": "Извлечение аудио",
+        "face-analysis": "Анализ лица",
+        "lip-sync": "Создание lip-sync",
+        "rendering": "Создание видео"
+      }
+    },
+    
+    "features": {
+      "premium-quality": "Премиум Качество",
+      "ai-powered": "AI Технология",
+      "fast-processing": "Быстрая Обработка",
+      "secure-upload": "Безопасная Загрузка",
+      "multi-format": "Множество Форматов",
+      "hd-output": "HD Вывод"
+    },
+    
+    "tooltips": {
+      "emotion-help": "Выберите основную эмоцию для анимации",
+      "quality-help": "Установите качество выходного видео",
+      "fps-help": "Выберите количество кадров в секунду",
+      "style-help": "Определите стиль анимации"
+    },
+    
+    "advanced-settings": {
+      "lip-sync-accuracy": "Точность Lip Sync",
+      "face-stabilization": "Стабилизация Лица",
+      "audio-sensitivity": "Чувствительность Аудио",
+      "advanced-options": "Дополнительные настройки"
+    }
+  }

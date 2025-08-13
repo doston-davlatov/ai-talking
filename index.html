@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Gapiruvchi Personaj Generatori - Premium</title>
+    <meta name="description" content="Professional AI-powered talking head animation generator with advanced features">
+    <meta name="keywords" content="AI, talking head, animation, video generation, deepfake, lip sync">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'gradient-y': 'gradient-y 15s ease infinite',
+                        'gradient-xy': 'gradient-xy 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-soft': 'pulse-soft 3s ease-in-out infinite',
+                        'bounce-soft': 'bounce-soft 2s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slide-up 0.5s ease-out',
+                        'slide-down': 'slide-down 0.5s ease-out',
+                        'fade-in': 'fade-in 0.6s ease-out',
+                        'scale-in': 'scale-in 0.4s ease-out',
+                    },
+                    keyframes: {
+                        'gradient-y': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'center top'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'center center'
+                            }
+                        },
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        'gradient-xy': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-soft': {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.8 },
+                        },
+                        'bounce-soft': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'shimmer': {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        },
+                        'glow': {
+                            '0%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.5)' },
+                            '100%': { boxShadow: '0 0 40px rgba(59, 130, 246, 0.8)' },
+                        },
+                        'slide-up': {
+                            '0%': { transform: 'translateY(20px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        'slide-down': {
+                            '0%': { transform: 'translateY(-20px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        'fade-in': {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 },
+                        },
+                        'scale-in': {
+                            '0%': { transform: 'scale(0.9)', opacity: 0 },
+                            '100%': { transform: 'scale(1)', opacity: 1 },
+                        }
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                    },
+                    colors: {
+                        'primary': {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        'secondary': {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7c3aed',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .premium-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .upload-zone {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .upload-zone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .upload-zone.dragover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            transform: scale(1.02);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06d6a0);
+            background-size: 200% 100%;
+            animation: gradient-x 2s ease infinite;
+        }
+        
+        .notification {
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: loading-dots 1.5s infinite;
+        }
+        
+        @keyframes loading-dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+        
+        .video-preview {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .premium-badge {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #1a1a1a;
+            font-weight: 600;
+            text-shadow: none;
+        }
+        
+        .quality-selector {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .quality-selector:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .advanced-options {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.05));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen font-sans">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-40 left-1/2 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 w-full glass-effect border-b border-white/20">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center premium-shadow">
+                        <i class="fas fa-user-astronaut text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white" id="app-title">AI Gapiruvchi Personaj</h1>
+                        <p class="text-sm text-white/70 font-medium" id="app-subtitle">Premium Animatsiya Generatori</p>
+                    </div>
+                    <div class="premium-badge px-3 py-1 rounded-full text-xs font-semibold">
+                        <i class="fas fa-crown mr-1"></i>PREMIUM
+                    </div>
+                </div>
+                
+                <!-- Language & Settings -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <select id="language-selector" class="glass-effect text-white border border-white/30 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer font-medium">
+                            <option value="uz">🇺🇿 O'zbek</option>
+                            <option value="ru">🇷🇺 Русский</option>
+                            <option value="en">🇺🇸 English</option>
+                        </select>
+                        <i class="fas fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-white/70 pointer-events-none"></i>
+                    </div>
+                    
+                    <button class="glass-effect p-2 rounded-xl hover:bg-white/20 transition-all duration-300">
+                        <i class="fas fa-cog text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+<main class="container mx-auto px-4 py-8 relative z-10">
+        <!-- Hero Section -->
+        <div class="text-center mb-16 animate-fade-in">
+            <div class="animate-float mb-8">
+                <div class="w-32 h-32 bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 rounded-full mx-auto flex items-center justify-center animate-glow premium-shadow">
+                    <i class="fas fa-magic text-white text-4xl"></i>
+                </div>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight" id="hero-title">
+                Rasmingizni <span class="gradient-text">Gapiradigan</span> Qiling
+            </h2>
+            <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed font-medium" id="hero-description">
+                AI texnologiyasi yordamida har qanday rasmni video ovoziga mos ravishda gapiradigan animatsiyaga aylantiring. Professional sifat va tabiiy mimika kafolati.
+            </p>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 max-w-4xl mx-auto">
+                <div class="stats-card rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-bold text-white mb-2">10,000+</div>
+                    <div class="text-white/70">Muvaffaqiyatli animatsiyalar</div>
+                </div>
+                <div class="stats-card rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-bold text-white mb-2">4K</div>
+                    <div class="text-white/70">Ultra HD sifat</div>
+                </div>
+                <div class="stats-card rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-bold text-white mb-2">99.9%</div>
+                    <div class="text-white/70">Aniqlik darajasi</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <!-- Image Upload -->
+                <div class="feature-card upload-zone rounded-3xl p-8 text-center animate-slide-up" data-drop-zone="image">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl mx-auto mb-6 flex items-center justify-center premium-shadow">
+                        <i class="fas fa-image text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3" id="image-upload-title">Rasm Yuklash</h3>
+                    <p class="text-white/70 mb-6 text-lg" id="image-upload-desc">JPG, PNG, WEBP format • Maksimal 25MB • HD sifat</p>
+                    
+                    <div class="relative mb-6">
+                        <input type="file" id="image-upload" accept="image/*" class="hidden">
+                        <label for="image-upload" class="btn-premium text-white px-8 py-4 rounded-xl cursor-pointer transition-all duration-300 inline-flex items-center space-x-3 text-lg font-semibold hover:scale-105">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="select-image-btn">Rasm Tanlang</span>
+                        </label>
+                    </div>
+                    
+                    <div id="image-preview" class="hidden">
+                        <div class="relative">
+                            <img id="preview-image" class="w-full h-64 object-cover rounded-2xl border border-white/20 premium-shadow" alt="Preview">
+                            <button id="remove-image" class="absolute top-3 right-3 bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300">
+                                <i class="fas fa-times text-sm"></i>
+                            </button>
+                        </div>
+                        <p id="image-filename" class="text-sm text-white/80 mt-3 font-medium"></p>
+                        <div id="image-info" class="text-xs text-white/60 mt-2"></div>
+                    </div>
+                    
+                    <div class="text-xs text-white/50 mt-4">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Yuzni aniq ko'rsatadigan rasmlar eng yaxshi natija beradi
+                    </div>
+                </div>
+
+                <!-- Video Upload -->
+                <div class="feature-card upload-zone rounded-3xl p-8 text-center animate-slide-up" data-drop-zone="video" style="animation-delay: 0.2s;">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl mx-auto mb-6 flex items-center justify-center premium-shadow">
+                        <i class="fas fa-video text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3" id="video-upload-title">Video Yuklash</h3>
+                    <p class="text-white/70 mb-6 text-lg" id="video-upload-desc">MP4, MOV, AVI format • Maksimal 100MB • Aniq ovoz</p>
+                    
+                    <div class="relative mb-6">
+                        <input type="file" id="video-upload" accept="video/*" class="hidden">
+                        <label for="video-upload" class="btn-premium text-white px-8 py-4 rounded-xl cursor-pointer transition-all duration-300 inline-flex items-center space-x-3 text-lg font-semibold hover:scale-105">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="select-video-btn">Video Tanlang</span>
+                        </label>
+                    </div>
+                    
+                    <div id="video-preview" class="hidden">
+                        <div class="relative">
+                            <video id="preview-video" class="w-full h-64 object-cover rounded-2xl border border-white/20 premium-shadow video-preview" controls></video>
+                            <button id="remove-video" class="absolute top-3 right-3 bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300">
+                                <i class="fas fa-times text-sm"></i>
+                            </button>
+                        </div>
+                        <p id="video-filename" class="text-sm text-white/80 mt-3 font-medium"></p>
+                        <div id="video-info" class="text-xs text-white/60 mt-2"></div>
+                    </div>
+                    
+                    <div class="text-xs text-white/50 mt-4">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Aniq va shovqinsiz ovozli videolar tavsiya etiladi
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Options -->
+            <div class="advanced-options rounded-3xl p-8 mb-12 animate-slide-up" style="animation-delay: 0.4s;">
+                <h3 class="text-2xl font-semibold text-white mb-8 flex items-center" id="options-title">
+                    <i class="fas fa-sliders-h mr-3 text-blue-400"></i>
+                    Professional Parametrlar
+                </h3>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div>
+                        <label class="block text-white/80 mb-3 font-medium" id="emotion-label">
+                            <i class="fas fa-smile mr-2 text-yellow-400"></i>Emotsiya
+                        </label>
+                        <select id="emotion-select" class="quality-selector w-full rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 transition-all duration-300">
+                            <option value="neutral">😐 Neytral</option>
+                            <option value="happy">😊 Baxtli</option>
+                            <option value="sad">😢 G'amgin</option>
+                            <option value="angry">😠 G'azabli</option>
+                            <option value="surprised">😲 Hayratli</option>
+                            <option value="confident">😎 Ishonchli</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white/80 mb-3 font-medium" id="quality-label">
+                            <i class="fas fa-hd-video mr-2 text-green-400"></i>Sifat
+                        </label>
+                        <select id="quality-select" class="quality-selector w-full rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 transition-all duration-300">
+                            <option value="720p">720p HD</option>
+                            <option value="1080p">1080p Full HD</option>
+                            <option value="4k">4K Ultra HD</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white/80 mb-3 font-medium" id="fps-label">
+                            <i class="fas fa-tachometer-alt mr-2 text-purple-400"></i>FPS
+                        </label>
+                        <select id="fps-select" class="quality-selector w-full rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 transition-all duration-300">
+                            <option value="24">24 FPS (Kino)</option>
+                            <option value="30">30 FPS (Standart)</option>
+                            <option value="60">60 FPS (Yuqori)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white/80 mb-3 font-medium" id="style-label">
+                            <i class="fas fa-palette mr-2 text-pink-400"></i>Uslub
+                        </label>
+                        <select id="style-select" class="quality-selector w-full rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 transition-all duration-300">
+                            <option value="realistic">Realistik</option>
+                            <option value="enhanced">Yaxshilangan</option>
+                            <option value="artistic">Badiiy</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Advanced Settings Toggle -->
+                <div class="mt-8 pt-6 border-t border-white/10">
+                    <button id="advanced-toggle" class="text-white/70 hover:text-white transition-colors duration-300 flex items-center text-sm font-medium">
+                        <i class="fas fa-chevron-right mr-2 transition-transform duration-300" id="advanced-icon"></i>
+                        Qo'shimcha sozlamalar
+                    </button>
+                    
+                    <div id="advanced-settings" class="hidden mt-6 grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-white/80 mb-2 text-sm">Lip Sync Aniqlik</label>
+                            <input type="range" id="lip-sync-accuracy" min="1" max="10" value="8" class="w-full">
+                            <div class="flex justify-between text-xs text-white/60 mt-1">
+                                <span>Tez</span>
+                                <span>Aniq</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white/80 mb-2 text-sm">Yuz Stabilizatsiya</label>
+                            <input type="range" id="face-stabilization" min="0" max="10" value="5" class="w-full">
+                            <div class="flex justify-between text-xs text-white/60 mt-1">
+                                <span>O'chiq</span>
+                                <span>Maksimal</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white/80 mb-2 text-sm">Audio Sezgirlik</label>
+                            <input type="range" id="audio-sensitivity" min="1" max="10" value="7" class="w-full">
+                            <div class="flex justify-between text-xs text-white/60 mt-1">
+                                <span>Past</span>
+                                <span>Yuqori</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="text-center mb-12">
+                <button id="generate-btn" class="btn-premium text-white px-12 py-5 rounded-2xl text-xl font-bold transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center space-x-4 premium-shadow">
+                    <i class="fas fa-magic text-2xl"></i>
+                    <span id="generate-text">Premium Animatsiya Yaratish</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                
+                <p class="text-white/60 mt-4 text-sm">
+                    <i class="fas fa-shield-alt mr-1"></i>
+                    100% xavfsiz va maxfiy • Fayllar avtomatik o'chiriladi
+                </p>
+            </div>
+
+            <!-- Progress Section -->
+            <div id="progress-section" class="feature-card rounded-3xl p-8 mb-12 hidden">
+                <div class="text-center mb-8">
+                    <div class="w-24 h-24 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mx-auto mb-6 flex items-center justify-center animate-spin premium-shadow">
+                        <i class="fas fa-cog text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3" id="processing-title">AI Qayta Ishlamoqda</h3>
+                    <p class="text-white/70 text-lg" id="processing-desc">Professional sifatda animatsiya yaratilmoqda</p>
+                </div>
+                
+                <!-- Progress Steps -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-sm"></i>
+                            </div>
+                            <span class="text-white font-medium">Fayllar yuklandi</span>
+                        </div>
+                        <span class="text-green-400 text-sm">✓ Tayyor</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mb-4" id="step-analysis">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center animate-pulse">
+                                <i class="fas fa-brain text-white text-sm"></i>
+                            </div>
+                            <span class="text-white font-medium">AI tahlil qilmoqda</span>
+                        </div>
+                        <span class="text-yellow-400 text-sm loading-dots">Jarayonda</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mb-4" id="step-generation">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-video text-white text-sm"></i>
+                            </div>
+                            <span class="text-white/60 font-medium">Video yaratish</span>
+                        </div>
+                        <span class="text-gray-400 text-sm">Kutilmoqda</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center" id="step-finalization">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-download text-white text-sm"></i>
+                            </div>
+                            <span class="text-white/60 font-medium">Yakunlash</span>
+                        </div>
+                        <span class="text-gray-400 text-sm">Kutilmoqda</span>
+                    </div>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="w-full bg-white/20 rounded-full h-3 mb-4 overflow-hidden">
+                    <div id="progress-bar" class="progress-bar h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <p class="text-white/80 font-medium" id="progress-text">0% bajarildi</p>
+                    <p class="text-white/60 text-sm" id="time-remaining">Taxminiy vaqt: 2-3 daqiqa</p>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="result-section" class="feature-card rounded-3xl p-8 hidden">
+                <div class="text-center mb-8">
+                    <div class="w-24 h-24 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full mx-auto mb-6 flex items-center justify-center animate-bounce-soft premium-shadow">
+                        <i class="fas fa-check text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4" id="result-title">🎉 Premium Animatsiya Tayyor!</h3>
+                    <p class="text-white/70 text-lg mb-8">Sizning professional darajadagi gapiruvchi animatsiyangiz tayyor</p>
+                </div>
+                
+                <!-- Result Video -->
+                <div id="result-video-container" class="mb-8">
+                    <div class="relative max-w-4xl mx-auto">
+                        <video id="result-video" class="w-full rounded-2xl border border-white/20 premium-shadow video-preview" controls poster="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23374151'/><text x='400' y='300' text-anchor='middle' fill='white' font-size='24'>Premium Animatsiya</text></svg>"></video>
+                        
+                        <!-- Video Info Overlay -->
+                        <div class="absolute top-4 left-4 glass-effect rounded-xl px-4 py-2">
+                            <div class="flex items-center space-x-2 text-white text-sm">
+                                <i class="fas fa-hd-video text-green-400"></i>
+                                <span id="video-quality">1080p HD</span>
+                                <span class="text-white/60">•</span>
+                                <span id="video-duration">0:30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button id="download-btn" class="btn-premium text-white px-8 py-4 rounded-xl transition-all duration-300 inline-flex items-center space-x-3 text-lg font-semibold hover:scale-105">
+                        <i class="fas fa-download"></i>
+                        <span id="download-text">HD Video Yuklab Olish</span>
+                    </button>
+                    
+                    <button id="share-btn" class="glass-effect text-white px-8 py-4 rounded-xl transition-all duration-300 inline-flex items-center space-x-3 text-lg font-semibold hover:bg-white/20">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Ulashish</span>
+                    </button>
+                    
+                    <button id="new-animation-btn" class="glass-effect text-white px-8 py-4 rounded-xl transition-all duration-300 inline-flex items-center space-x-3 text-lg font-semibold hover:bg-white/20">
+                        <i class="fas fa-plus"></i>
+                        <span>Yangi Animatsiya</span>
+                    </button>
+                </div>
+                
+                <!-- Result Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-8 border-t border-white/10">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-white" id="processing-time">2:34</div>
+                        <div class="text-white/60 text-sm">Ishlov berish vaqti</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-white" id="file-size">15.2 MB</div>
+                        <div class="text-white/60 text-sm">Fayl hajmi</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-white" id="accuracy-score">98.5%</div>
+                        <div class="text-white/60 text-sm">Aniqlik</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-white" id="quality-score">Premium</div>
+                        <div class="text-white/60 text-sm">Sifat darajasi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-12 mt-16">
+        <div class="glass-effect rounded-2xl max-w-4xl mx-auto p-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-white/80 font-medium">&copy; 2025 AI Talking Head Generator Premium</p>
+                    <p class="text-white/60 text-sm">Professional AI Animation Technology</p>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-white/60 hover:text-white transition-colors duration-300">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white/60 hover:text-white transition-colors duration-300">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white/60 hover:text-white transition-colors duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white/60 hover:text-white transition-colors duration-300">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+        <div class="glass-effect rounded-2xl p-8 text-center">
+            <div class="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p class="text-white font-medium">Yuklanmoqda...</p>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="fixed top-4 right-4 z-50 space-y-4"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
